@@ -4,7 +4,9 @@
 
 ## Unreleased
 
-현재 미공개 변경 사항 없음.
+### Documentation
+
+- `unity-editmode-verification` 설명 문서에 남아 있던 `Unreleased` 표기를 실제 Unity Agent Pipeline `v0.5.0` Release 상태로 정정했다. Production 코드, schema, VERSION 및 기존 Release 계약은 변경하지 않았다.
 
 ## Unity Agent Pipeline 0.5.0 - 2026-08-23
 

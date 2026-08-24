@@ -4,7 +4,7 @@ Unity EditMode Verification is an explicit-only pipeline component for selected 
 
 ## Current approval state
 
-The component remains `Unreleased`, but implementation commit `56001b16e67a8f9543d2bf8eca90706d1faa3511` passed all four Windows workflows and a post-hardening signed Unity `6000.0.69f1` acceptance on 2026-08-22. The production run proved Baseline Script Compilation, selected-DLL preflight, and four passed EditMode cases with unchanged original/Git state. The approval is recorded as [SCRIPT COMPILATION + SELECTED EDITMODE TESTS ONLY](../validation/v0.1.0-editmode-real-unity-acceptance.md); it does not approve PlayMode, Player Build, runtime, gameplay, or release readiness.
+The component was released as part of [Unity Agent Pipeline v0.5.0](../releases/v0.5.0.md) on 2026-08-23. Implementation commit `56001b16e67a8f9543d2bf8eca90706d1faa3511` passed all four Windows workflows and a post-hardening signed Unity `6000.0.69f1` acceptance on 2026-08-22. The production run proved Baseline Script Compilation, selected-DLL preflight, and four passed EditMode cases with unchanged original/Git state. The approval is recorded as [SCRIPT COMPILATION + SELECTED EDITMODE TESTS ONLY](../validation/v0.1.0-editmode-real-unity-acceptance.md); it does not approve PlayMode, Player Build, runtime, gameplay, or release readiness.
 
 ## One-command flow
 
