@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-## Unity Agent Pipeline 0.6.0 - 2026-08-26
+## Unity Agent Pipeline 0.6.0 - 2026-08-27
 
 ### Added
 

@@ -6,7 +6,7 @@
 
 | 의존성 | 고정값 | 소유권 |
 | --- | --- | --- |
-| `unity_agent_pipeline` 기준선 | `v0.5.0` 이후 v0.6.0 feature | 이 저장소 |
+| `unity_agent_pipeline` 기준선 | `v0.6.0` release | 이 저장소 |
 | Play Verification | `v0.3.0` / `cde10c0dbf1c8042c2d872995bd176538f6a1bdf` | 외부 저장소, 수정 금지 |
 | Player Verification | `v0.3.1` / `e28d0a4967a2714f27c3c38d9c1d22ee02165b41` | remote 없는 로컬 고정 저장소, 수정·push 금지 |
 | Unity Editor | 정확히 `6000.0.69f1` | 설치된 signed editor |
