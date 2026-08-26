@@ -4,10 +4,11 @@
 [![Baseline fake-Unity tests](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/baseline-static-tests.yml/badge.svg)](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/baseline-static-tests.yml)
 [![EditMode fake-Unity tests](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/editmode-static-tests.yml/badge.svg)](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/editmode-static-tests.yml)
 [![Test Scaffold static tests](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/test-scaffold-static-tests.yml/badge.svg)](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/test-scaffold-static-tests.yml)
+[![Verification Report static tests](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/verification-report-static-tests.yml/badge.svg)](https://github.com/dntlr2000/unity_agent_pipeline/actions/workflows/verification-report-static-tests.yml)
 
 Unity Agent Pipeline은 여러 Unity 프로젝트에서 재사용하는 명시적 호출 전용 Codex Skill 모음이다. Skill 원본, 공용 설치기, 계약, 테스트 및 CI는 이 모노레포에 유지한다.
 
-현재 저장소 Release는 [`v0.5.0`](docs/releases/v0.5.0.md)이며, 각 Skill의 component 버전은 독립적으로 유지한다.
+현재 저장소 Release 계약은 [`v0.6.0`](docs/releases/v0.6.0.md)이며, 각 Skill의 component 버전은 독립적으로 유지한다.
 
 | Skill | 버전 | 역할 |
 | --- | --- | --- |
@@ -15,8 +16,9 @@ Unity Agent Pipeline은 여러 Unity 프로젝트에서 재사용하는 명시�
 | `$unity-baseline-verification` | 0.2.0 | bundled Doctor와 exact Unity.exe를 자동 준비한 뒤 승인된 저수준 verifier로 격리 컴파일 근거와 원본 무결성을 판정 |
 | `$unity-editmode-verification` | 0.1.0 | fresh Baseline 격리본과 confirmed test assembly만 사용해 EditMode NUnit 결과와 원본 무결성을 판정 |
 | `$unity-test-scaffold` | 0.1.0 | Runtime/EditMode asmdef 초기 구성을 먼저 PLAN하고 정확한 hash 확인 뒤에만 새 파일로 적용 |
+| `$unity-verification-report` | 0.1.0 | 기존 EditMode/Play/Player/Prebuilt JSON을 실행 없이 동일 snapshot·Unity·build identity로 결합 |
 
-네 Skill 모두 `allow_implicit_invocation=false`이며 이름을 명시하지 않은 요청에서는 실행되지 않는다. 동적 안전 계약은 [Baseline](docs/skills/unity-baseline-verification.md), [EditMode](docs/skills/unity-editmode-verification.md)에, 초기 구성의 mutation 계약은 [Test Scaffold](docs/skills/unity-test-scaffold.md)에 분리되어 있다.
+다섯 Skill 모두 `allow_implicit_invocation=false`이며 이름을 명시하지 않은 요청에서는 실행되지 않는다. 동적 안전 계약은 [Baseline](docs/skills/unity-baseline-verification.md), [EditMode](docs/skills/unity-editmode-verification.md)에, 초기 구성의 mutation 계약은 [Test Scaffold](docs/skills/unity-test-scaffold.md)에, 체인 집계 계약은 [Verification Report](docs/skills/unity-verification-report.md)에 분리되어 있다. 외부 Play/Player를 포함한 전체 순서는 [v0.6.0 verification-chain 가이드](docs/verification-chain-v0.6.0.md)를 따른다.
 
 ## Baseline 0.2.0 one-command orchestration
 
@@ -45,6 +47,14 @@ Unity Agent Pipeline은 여러 Unity 프로젝트에서 재사용하는 명시�
 - 기존 file은 덮어쓰지 않고 Runtime asmdef, Editor-only test asmdef, 필요한 새 directory와 `.meta`만 create-new 방식으로 생성한다. `.meta` bytes는 UTF-8 without BOM, LF-only, 정확히 하나의 terminal LF로 고정한다.
 - 자동으로 통과하는 test method는 만들지 않으며 Unity, compilation, Test Runner, PlayMode, Player Build 및 runtime도 실행하지 않는다.
 - Runtime 코드의 package/assembly reference를 추측해 자동 추가하지 않는다. APPLY 뒤 Baseline이 누락 reference를 보고하면 프로젝트별 검토와 별도 승인이 필요하다.
+
+## Verification Report 0.1.0
+
+- 사용자는 다섯 결과 경로와 함께 `$unity-verification-report`를 명시적으로 호출한다. Report가 누락 결과를 만들거나 다른 Skill을 암묵적으로 실행하지 않는다.
+- EditMode 0.1.0, external Play 0.3.0, local-fixed Player 0.3.1 및 Doctor 0.2.1 schema를 SHA-256 provenance가 고정된 vendored copy로 검사한다.
+- project root, Doctor tree SHA-256/count, 전체 Git HEAD/branch/dirty/changed paths, exact Unity identity 및 P3/Prebuilt receipt·tree·executable binding을 모두 요구한다.
+- 원본 change, snapshot mismatch, concrete failure, incomplete evidence 순으로 fail-closed 판정을 고정하며 warning을 제거하거나 성공 상태를 승격하지 않는다.
+- Unity, Unity Hub, Player와 프로젝트 코드를 실행하지 않고 프로젝트 내부에도 쓰지 않는다. 원시 입력과 참조 evidence의 불변 사본은 외부 artifact session에만 보존한다.
 
 ## 저수준 verifier 0.1.3과 원본 무결성 판정
 
@@ -95,7 +105,8 @@ unity_agent_pipeline/
 │   ├── static-tests.yml
 │   ├── baseline-static-tests.yml
 │   ├── editmode-static-tests.yml
-│   └── test-scaffold-static-tests.yml
+│   ├── test-scaffold-static-tests.yml
+│   └── verification-report-static-tests.yml
 ├── CHANGELOG.md
 ├── README.md
 ├── VERSION
@@ -104,14 +115,18 @@ unity_agent_pipeline/
 │   ├── skills/unity-editmode-verification.md
 │   ├── skills/unity-project-doctor.md
 │   ├── skills/unity-test-scaffold.md
+│   ├── skills/unity-verification-report.md
+│   ├── verification-chain-v0.6.0.md
 │   ├── releases/v0.3.0.md
 │   ├── releases/v0.4.0.md
 │   ├── releases/v0.5.0.md
+│   ├── releases/v0.6.0.md
 │   ├── validation/v0.1.1-unity-baseline-real-unity-acceptance.md
 │   ├── validation/v0.1.2-original-integrity-acceptance.md
 │   ├── validation/v0.1.2-real-unity-acceptance-result.md
 │   ├── validation/v0.2.0-baseline-orchestration-acceptance.md
-│   └── validation/v0.2.0-real-project-acceptance.md
+│   ├── validation/v0.2.0-real-project-acceptance.md
+│   └── validation/v0.6.0-verification-chain-acceptance.md
 ├── schemas/
 │   ├── unity-project-audit.schema.json
 │   ├── unity-project-audit-1.1.0.schema.json
@@ -141,20 +156,28 @@ unity_agent_pipeline/
 │   │   ├── SKILL.md
 │   │   ├── agents/openai.yaml
 │   │   └── scripts/invoke-unity-editmode-verification.ps1
-│   └── unity-test-scaffold/
+│   ├── unity-test-scaffold/
+│   │   ├── VERSION
+│   │   ├── SKILL.md
+│   │   ├── agents/openai.yaml
+│   │   └── scripts/
+│   │       ├── invoke-unity-test-scaffold.ps1
+│   │       └── lib/unity-test-scaffold-core.ps1
+│   └── unity-verification-report/
 │       ├── VERSION
 │       ├── SKILL.md
 │       ├── agents/openai.yaml
-│       └── scripts/
-│           ├── invoke-unity-test-scaffold.ps1
-│           └── lib/unity-test-scaffold-core.ps1
+│       ├── schemas/...
+│       └── scripts/invoke-unity-verification-report.ps1
 └── tests/
     ├── fixtures/...
     ├── run-tests.ps1
     ├── unity-baseline-verification/run-tests.ps1
     ├── unity-baseline-verification/orchestration/run-tests.ps1
     ├── unity-editmode-verification/run-tests.ps1
-    └── unity-test-scaffold/run-tests.ps1
+    ├── unity-test-scaffold/run-tests.ps1
+    ├── unity-verification-report/run-tests.ps1
+    └── acceptance/scenarios/run-tests.ps1
 ~~~
 
 Skill 원본은 이 Git 저장소에 남는다. 설치기는 `skills/codex` 아래의 모든 Skill을 사용자 홈 `.agents/skills`에 이름별 symbolic link로 연결한다.
@@ -206,12 +229,14 @@ $doctorLink = Get-Item "$HOME\.agents\skills\unity-project-doctor" -Force
 $baselineLink = Get-Item "$HOME\.agents\skills\unity-baseline-verification" -Force
 $editModeLink = Get-Item "$HOME\.agents\skills\unity-editmode-verification" -Force
 $scaffoldLink = Get-Item "$HOME\.agents\skills\unity-test-scaffold" -Force
-$doctorLink, $baselineLink, $editModeLink, $scaffoldLink | Select-Object FullName, LinkType, Target
+$reportLink = Get-Item "$HOME\.agents\skills\unity-verification-report" -Force
+$doctorLink, $baselineLink, $editModeLink, $scaffoldLink, $reportLink | Select-Object FullName, LinkType, Target
 Test-Path "$HOME\.agents\skills\unity-project-doctor\scripts\inspect-unity-project.ps1"
 Test-Path "$HOME\.agents\skills\unity-baseline-verification\scripts\invoke-unity-baseline-verification.ps1"
 Test-Path "$HOME\.agents\skills\unity-baseline-verification\scripts\verify-unity-baseline.ps1"
 Test-Path "$HOME\.agents\skills\unity-editmode-verification\scripts\invoke-unity-editmode-verification.ps1"
 Test-Path "$HOME\.agents\skills\unity-test-scaffold\scripts\invoke-unity-test-scaffold.ps1"
+Test-Path "$HOME\.agents\skills\unity-verification-report\scripts\invoke-unity-verification-report.ps1"
 ~~~
 
 설치기는 기존 경로를 삭제하거나 덮어쓰지 않는다.
@@ -264,6 +289,14 @@ $unity-test-scaffold로 현재 프로젝트의 EditMode 테스트 초기 구성�
 ~~~
 
 첫 호출은 PLAN만 반환한다. Codex는 전체 계획과 `planSha256`을 보여주고 기다리며, 사용자가 exact hash를 명시적으로 승인한 다음 호출에서만 APPLY한다. 이 Skill은 테스트 메서드를 만들거나 Unity를 실행하지 않는다.
+
+이미 완료된 다섯 단계의 JSON을 하나의 체인으로 집계할 때만 Report를 별도로 명시한다.
+
+~~~text
+$unity-verification-report로 현재 프로젝트의 EditMode, PlayMode, Scenario Test Player, Instrumented Standalone, Prebuilt 결과 JSON을 집계해.
+~~~
+
+Report는 결과를 새로 생성하지 않는다. 외부 `$unity-play-verification` 0.3.0과 `$unity-player-verification` 0.3.1을 포함한 정확한 호출 순서와 Mono acceptance 조합은 [v0.6.0 verification-chain 실행 가이드](docs/verification-chain-v0.6.0.md)를 따른다.
 
 Baseline 0.2.0은 Doctor JSON, scanner 경로, verifier 경로, artifact root 또는 일반적인 Hub 설치 위치의 Unity.exe 경로를 먼저 요구하지 않는다. bundled scanner의 원문 JSON을 프로젝트 밖에 저장하고 exact `6000.0.69f1` 후보를 자동으로 결정한 뒤 기존 verifier를 호출한다. 자동 탐색이 실패한 경우에만 blocker와 `-UnityExecutable` override 방법을 보고한다.
 
@@ -375,7 +408,14 @@ Test Scaffold PLAN/APPLY, exact delta 및 rollback 회귀도 별도로 실행한
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\unity-test-scaffold\run-tests.ps1
 ~~~
 
-네 정적 테스트 묶음 모두 외부 테스트 framework나 Unity 설치 없이 Windows PowerShell 기본 기능만 사용한다.
+verification-chain scenario와 읽기 전용 Report 회귀도 별도로 실행한다.
+
+~~~powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\acceptance\scenarios\run-tests.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\unity-verification-report\run-tests.ps1
+~~~
+
+다섯 정적 테스트 묶음 모두 외부 테스트 framework나 Unity 설치 없이 Windows PowerShell 기본 기능만 사용한다.
 
 - NOT_A_UNITY_PROJECT
 - ProjectRoot 생략 시 current working directory 기본값
@@ -416,6 +456,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\unity-test-scaff
 - create-new 적용, exact path/content delta 및 partial transaction rollback
 - unique Runtime inference, ambiguous Runtime fail-closed, explicit root override 및 path escape 차단
 - 생성된 test asmdef를 Doctor가 confirmed evidence로 분류하는지 확인
+- Play/Player external contract의 pinned scenario schema와 bundle public-API seam 확인
+- Report final-status precedence, exact component/mode/scope, project/Git/Unity/build identity mismatch 및 warning 보존
+- malformed/missing/reparse input, Doctor/receipt hash mismatch, receipt 없는 launch-only 결과의 fail-closed 거부
+- Report stdout 단일 JSON, stderr 진단 분리, 결정적 의미 JSON 및 source/input fixture 불변
 
 fixture는 system temporary directory에 복제되어 Git fixture로 초기화된다. 테스트 출력에 표시된 scratch artifact는 저장소 밖에 남으며 Unity project나 source fixture에는 영향을 주지 않는다.
 
@@ -436,7 +480,7 @@ Get-ChildItem -Filter *.ps1 -File -Recurse | ForEach-Object {
 }
 ~~~
 
-GitHub Actions의 `static-tests.yml`은 Doctor fixture/schema/fingerprint를, `baseline-static-tests.yml`은 production unsigned-fake 차단과 내부 Job Object/log 회귀를, `editmode-static-tests.yml`은 Baseline handoff·NUnit/XML·EditMode 인수·source-editor·process-tree 회귀를, `test-scaffold-static-tests.yml`은 PLAN/APPLY/hash/delta/rollback 회귀를 `windows-latest`에서 실행한다. 네 workflow 모두 Unity와 외부 package를 설치하지 않으며 테스트 뒤 `git diff`와 `git status`가 깨끗한지 확인한다.
+GitHub Actions의 `static-tests.yml`은 Doctor fixture/schema/fingerprint를, `baseline-static-tests.yml`은 production unsigned-fake 차단과 내부 Job Object/log 회귀를, `editmode-static-tests.yml`은 Baseline handoff·NUnit/XML·EditMode 인수·source-editor·process-tree 회귀를, `test-scaffold-static-tests.yml`은 PLAN/APPLY/hash/delta/rollback 회귀를, `verification-report-static-tests.yml`은 scenario contract와 Report binding을 `windows-latest`에서 실행한다. 다섯 workflow 모두 Unity와 외부 package를 설치하지 않으며 테스트 뒤 `git diff`와 `git status`가 깨끗한지 확인한다.
 
 ## 수동 검증
 

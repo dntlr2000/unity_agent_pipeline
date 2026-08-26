@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenarioId": "colorgaterush-editor-play-smoke",
+  "displayName": "ColorGateRush Editor PlayMode smoke",
+  "testFilter": "UnityVerificationAcceptance.ColorGateRush.ColorGateRushPlayScenarioTests.RunScenario",
+  "timeoutSeconds": 180,
+  "requiresGraphics": true,
+  "expectedScenes": [
+    "Assets/_Project/Scenes/Main.unity"
+  ],
+  "expectedAssertionIds": [
+    "manager-ready",
+    "runner-generated",
+    "seed-assigned",
+    "camera-present"
+  ],
+  "screenshotIds": [
+    "stage-start"
+  ]
+}

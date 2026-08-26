@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dntlr2000/unity_agent_pipeline/v0.6.0/skills/codex/unity-verification-report/schemas/unity-verification-chain-result-1.0.0.schema.json",
+  "title": "Unity verification chain report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "componentVersion",
+    "verifierVersion",
+    "projectRoot",
+    "artifacts",
+    "schemaProvenance",
+    "inputs",
+    "snapshotBinding",
+    "unityBinding",
+    "buildBinding",
+    "stages",
+    "warnings",
+    "failures",
+    "blockers",
+    "finalStatus",
+    "evidence"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "componentVersion": { "const": "0.1.0" },
+    "verifierVersion": { "const": "0.1.0" },
+    "projectRoot": { "type": ["string", "null"] },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["root", "sessionRoot", "resultPath", "resultWritten"],
+      "properties": {
+        "root": { "type": ["string", "null"] },
+        "sessionRoot": { "type": ["string", "null"] },
+        "resultPath": { "type": ["string", "null"] },
+        "resultWritten": { "type": "boolean" }
+      }
+    },
+    "schemaProvenance": { "type": "array", "items": { "$ref": "#/$defs/provenance" } },
+    "inputs": { "type": "array", "items": { "$ref": "#/$defs/input" } },
+    "snapshotBinding": { "$ref": "#/$defs/binding" },
+    "unityBinding": { "$ref": "#/$defs/binding" },
+    "buildBinding": { "$ref": "#/$defs/binding" },
+    "stages": { "type": "array", "items": { "$ref": "#/$defs/stage" } },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "failures": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "blockers": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+    "finalStatus": {
+      "enum": ["CHAIN_VERIFIED", "CHAIN_FAILED", "CHAIN_BLOCKED", "CHAIN_SNAPSHOT_MISMATCH", "ORIGINAL_PROJECT_CHANGED"]
+    },
+    "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "fileName", "sourceRepository", "sourceRevision", "sourcePath", "expectedSha256", "actualSha256", "verified"],
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "fileName": { "type": "string", "minLength": 1 },
+        "sourceRepository": { "type": "string", "minLength": 1 },
+        "sourceRevision": { "type": "string", "minLength": 1 },
+        "sourcePath": { "type": "string", "minLength": 1 },
+        "expectedSha256": { "$ref": "#/$defs/sha256" },
+        "actualSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "sourcePath", "copyPath", "byteLength", "sha256", "schemaVersion", "componentVersion", "verifierVersion", "mode", "finalStatus", "parsed", "schemaAccepted", "validationErrors"],
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "sourcePath": { "type": ["string", "null"] },
+        "copyPath": { "type": ["string", "null"] },
+        "byteLength": { "type": ["integer", "null"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "schemaVersion": { "type": ["string", "null"] },
+        "componentVersion": { "type": ["string", "null"] },
+        "verifierVersion": { "type": ["string", "null"] },
+        "mode": { "type": ["string", "null"] },
+        "finalStatus": { "type": ["string", "null"] },
+        "parsed": { "type": "boolean" },
+        "schemaAccepted": { "type": "boolean" },
+        "validationErrors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reference", "observations", "mismatches"],
+      "properties": {
+        "status": { "enum": ["NOT_VERIFIED", "MATCHED", "MISMATCH", "BLOCKED"] },
+        "reference": { "type": ["object", "null"] },
+        "observations": { "type": "array", "items": { "type": "object" } },
+        "mismatches": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "schemaVersion", "componentVersion", "verifierVersion", "mode", "scenarioId", "scenarioBundleTreeSha256", "finalStatus", "requiredScopes", "warningCount", "failureCount", "blockerCount", "accepted", "violations"],
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "schemaVersion": { "type": ["string", "null"] },
+        "componentVersion": { "type": ["string", "null"] },
+        "verifierVersion": { "type": ["string", "null"] },
+        "mode": { "type": ["string", "null"] },
+        "scenarioId": { "type": ["string", "null"] },
+        "scenarioBundleTreeSha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "finalStatus": { "type": ["string", "null"] },
+        "requiredScopes": { "type": "array", "items": { "$ref": "#/$defs/scope" } },
+        "warningCount": { "type": "integer", "minimum": 0 },
+        "failureCount": { "type": "integer", "minimum": 0 },
+        "blockerCount": { "type": "integer", "minimum": 0 },
+        "accepted": { "type": "boolean" },
+        "violations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "accepted"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "status": { "type": "string" },
+        "accepted": { "type": "boolean" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "code", "check", "path", "message"],
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "code": { "type": "string", "minLength": 1 },
+        "check": { "type": "string", "minLength": 1 },
+        "path": { "type": ["string", "null"] },
+        "message": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "check", "status", "source", "detail"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "check": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "source": { "type": ["string", "null"] },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

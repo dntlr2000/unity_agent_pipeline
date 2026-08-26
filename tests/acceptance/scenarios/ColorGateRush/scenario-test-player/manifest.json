@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "PLAYER_SCENARIO_BUNDLE",
+  "scenarioId": "colorgaterush-test-player-smoke",
+  "displayName": "ColorGateRush Test Player smoke",
+  "timeoutSeconds": 180,
+  "expectedScenes": [
+    "Assets/_Project/Scenes/Main.unity"
+  ],
+  "expectedAssertionIds": [
+    "manager-ready",
+    "runner-generated",
+    "seed-assigned",
+    "camera-present"
+  ],
+  "expectedCaptureIds": [
+    "stage-start"
+  ],
+  "graphicsRequired": true,
+  "testFilter": "UnityPlayerVerification.PlayerScenarioTest.ExecuteScenario"
+}
