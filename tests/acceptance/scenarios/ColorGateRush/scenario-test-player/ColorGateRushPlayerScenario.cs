@@ -25,6 +25,9 @@ namespace UnityVerificationAcceptance.ColorGateRush
             context.RecordAssertion("seed-assigned", generator != null && generator.LastReport != null && manager.CurrentSeed == generator.LastReport.Seed, "The manager and generated level report expose the same active stage seed.");
             context.RecordAssertion("camera-present", Camera.main != null, "The generated run exposes a Main Camera.");
             yield return context.CapturePng("stage-start");
+
+            // Restores scaled coroutine progress after the first-run tutorial pauses gameplay so Test Framework can return its result to the Editor.
+            Time.timeScale = 1f;
         }
     }
 }

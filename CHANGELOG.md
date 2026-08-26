@@ -19,6 +19,10 @@
 - 저장소 Release 버전을 0.6.0으로 올렸다. Doctor 0.2.1, Baseline 0.2.0, EditMode 0.1.0 및 Test Scaffold 0.1.0 component 계약은 변경하지 않았다.
 - `unity-editmode-verification` 설명 문서에 남아 있던 `Unreleased` 표기를 실제 Unity Agent Pipeline `v0.5.0` Release 상태로 정정했다.
 
+### Fixed
+
+- ColorGateRush 첫 실행 튜토리얼의 `Time.timeScale = 0` 상태가 Scenario Test Player의 검증 증거 생성 후 Unity Test Framework 1.6.0 PlayerConnection 결과 전송을 멈추던 문제를 격리 주입 fixture의 scaled-time 복원으로 해결했다. 외부 Player verifier와 원본 프로젝트는 변경하지 않았다.
+
 ### Security
 
 - Report는 Unity, Unity Hub, Player 또는 프로젝트 코드를 실행하지 않고 입력과 참조 증거를 읽고 외부 artifact root에만 불변 사본과 결과를 쓴다.

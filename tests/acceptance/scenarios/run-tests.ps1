@@ -148,7 +148,7 @@ $playManifest = Get-ValidatedScenarioManifest -BundlePath $playRoot -SchemaFileN
 $p2Manifest = Get-ValidatedScenarioManifest -BundlePath $p2Root -SchemaFileName 'player-scenario-bundle-1.0.0.schema.json'
 $p3Manifest = Get-ValidatedScenarioManifest -BundlePath $p3Root -SchemaFileName 'standalone-player-scenario-bundle-1.0.0.schema.json'
 Assert-Equal -Expected '2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $playRoot) -Message 'Editor Play bundle tree identity is pinned'
-Assert-Equal -Expected 'f13eda37bcd7898bd4bdd7c100930cd64f89e7f0db1a4e6bbc8b883d8fd8d1ad' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p2Root) -Message 'Scenario Test Player bundle tree identity is pinned'
+Assert-Equal -Expected '20180d77028ea4c552822cc8061ae33cd0a2d8e962a8637fb78b94aa192f9cd2' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p2Root) -Message 'Scenario Test Player bundle tree identity is pinned'
 Assert-Equal -Expected '9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p3Root) -Message 'Instrumented Standalone bundle tree identity is pinned'
 
 Assert-Equal -Expected 'colorgaterush-editor-play-smoke' -Actual $playManifest.scenarioId -Message 'Editor Play scenario ID is fixed'
@@ -171,6 +171,8 @@ Assert-ScenarioAssemblyContract -BundlePath $p3Root -HarnessAssembly 'UnityPlaye
 Assert-ScenarioSourceContract -BundlePath $playRoot
 Assert-ScenarioSourceContract -BundlePath $p2Root
 Assert-ScenarioSourceContract -BundlePath $p3Root
+$p2Source = Get-Content -LiteralPath (Join-Path $p2Root 'ColorGateRushPlayerScenario.cs') -Raw
+Assert-True -Condition $p2Source.Contains('Time.timeScale = 1f;') -Message 'Scenario Test Player restores scaled coroutine progress for Test Framework result transport'
 
 $treeAfter = Get-ScenarioTreeSignature -Root $script:ScenarioRoot
 Assert-Equal -Expected $treeBefore -Actual $treeAfter -Message 'Scenario validation leaves every fixture and pinned schema byte unchanged'

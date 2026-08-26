@@ -25,7 +25,7 @@
 
 세 bundle은 외부 verifier가 원본이 아닌 격리 복사본에 주입한다. 모두 `Assets/_Project/Scenes/Main.unity`를 로드하고 공개 `GameManager.Instance`, `CurrentSeed`, `StartRun` seam으로 `manager-ready`, `runner-generated`, `seed-assigned`, `camera-present`를 확인하며 `stage-start` PNG identity를 남긴다. reflection, private-state 접근, OS 입력 자동화 및 PlayerPrefs 상태 의존은 사용하지 않는다.
 
-고정된 외부 assessment의 bundle tree SHA-256은 Editor Play `2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5`, P2 `f13eda37bcd7898bd4bdd7c100930cd64f89e7f0db1a4e6bbc8b883d8fd8d1ad`, P3 `9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498`이다. `.gitattributes`는 이 fixture tree를 LF로 고정하므로 Windows checkout에서도 identity가 바뀌지 않는다.
+고정된 외부 assessment의 bundle tree SHA-256은 Editor Play `2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5`, P2 `20180d77028ea4c552822cc8061ae33cd0a2d8e962a8637fb78b94aa192f9cd2`, P3 `9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498`이다. P2 fixture는 첫 실행 튜토리얼이 멈춘 scaled time을 증거 캡처 후 복원해 Test Framework의 PlayerConnection 결과 전송이 정지하지 않도록 한다. `.gitattributes`는 이 fixture tree를 LF로 고정하므로 Windows checkout에서도 identity가 바뀌지 않는다.
 
 ## 실행 순서와 중단 게이트
 

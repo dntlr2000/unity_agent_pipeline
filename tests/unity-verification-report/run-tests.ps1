@@ -267,7 +267,7 @@ function New-TestPlayerResult {
 
     $sourceBacked = $Mode -ne 'PREBUILT_STANDALONE'
     $scenarioId = if ($Mode -eq 'SCENARIO_TEST_PLAYER') { 'colorgaterush-test-player-smoke' } else { 'colorgaterush-standalone-smoke' }
-    $scenarioBundleTreeSha256 = if ($Mode -eq 'SCENARIO_TEST_PLAYER') { 'f13eda37bcd7898bd4bdd7c100930cd64f89e7f0db1a4e6bbc8b883d8fd8d1ad' } else { '9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498' }
+    $scenarioBundleTreeSha256 = if ($Mode -eq 'SCENARIO_TEST_PLAYER') { '20180d77028ea4c552822cc8061ae33cd0a2d8e962a8637fb78b94aa192f9cd2' } else { '9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498' }
     $input = if ($sourceBacked) {
         [pscustomobject][ordered]@{ kind = 'UNITY_PROJECT'; mode = $Mode; projectRoot = $ProjectRoot; buildRoot = ''; playerExecutable = ''; buildReceiptPath = ''; scriptingBackend = 'Mono' }
     } else {

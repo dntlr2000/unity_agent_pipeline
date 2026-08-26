@@ -43,7 +43,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File $report `
 
 vendored schema의 원본 저장소, revision, 경로와 SHA-256은 `skills/codex/unity-verification-report/schemas/provenance.json`에 고정되어 있다. Report는 런타임에 외부 저장소나 다른 Skill 내부 schema를 import하지 않는다.
 
-Play/Player 단계는 scenario ID뿐 아니라 외부 verifier canonicalization으로 계산한 reviewed bundle tree SHA-256도 정확히 요구한다. Editor Play는 `2358e2fa...b7fec5`, Scenario Test Player는 `f13eda37...d8d1ad`, Instrumented와 Prebuilt는 같은 Standalone bundle `9ce78a68...7b6498`에 바인딩된다.
+Play/Player 단계는 scenario ID뿐 아니라 외부 verifier canonicalization으로 계산한 reviewed bundle tree SHA-256도 정확히 요구한다. Editor Play는 `2358e2fa...b7fec5`, Scenario Test Player는 `20180d77...192f9cd2`, Instrumented와 Prebuilt는 같은 Standalone bundle `9ce78a68...7b6498`에 바인딩된다.
 
 ## 동일 체인 판정
 
