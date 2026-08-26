@@ -16,13 +16,13 @@ namespace UnityVerificationAcceptance.ColorGateRush
 
             var manager = GameManager.Instance;
             context.RecordAssertion("manager-ready", manager != null, "The main Scene initialized GameManager.Instance.");
-            var expectedSeed = manager.CurrentSeed;
-            manager.StartRun(expectedSeed);
+            manager.StartRun(manager.CurrentSeed);
             yield return context.WaitFrames(3);
 
             var runner = Object.FindFirstObjectByType<LaneRunnerController>();
+            var generator = Object.FindFirstObjectByType<LevelGenerator>();
             context.RecordAssertion("runner-generated", runner != null, "StartRun generated a LaneRunnerController.");
-            context.RecordAssertion("seed-assigned", manager.CurrentSeed == expectedSeed, "The active finite stage retained its deterministic seed.");
+            context.RecordAssertion("seed-assigned", generator != null && generator.LastReport != null && manager.CurrentSeed == generator.LastReport.Seed, "The manager and generated level report expose the same active stage seed.");
             context.RecordAssertion("camera-present", Camera.main != null, "The generated run exposes a Main Camera.");
             yield return context.CapturePng("stage-start");
         }

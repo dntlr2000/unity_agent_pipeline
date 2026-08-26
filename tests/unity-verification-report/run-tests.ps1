@@ -230,7 +230,7 @@ function New-TestPlayResult {
         artifacts = [pscustomobject]@{}
         nunit = [pscustomobject]@{}
         editorLog = [pscustomobject]@{}
-        scenario = [pscustomobject][ordered]@{ requested = $true; receiptAccepted = $true; scenarioId = 'colorgaterush-editor-play-smoke'; bundleTreeSha256 = '5d9fc4cf9f1a324ad3a69a2fe4678d41eff2c5865145754382e99e6ed1d585c2' }
+        scenario = [pscustomobject][ordered]@{ requested = $true; receiptAccepted = $true; scenarioId = 'colorgaterush-editor-play-smoke'; bundleTreeSha256 = '2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5' }
         originalProjectIntegrity = New-TestOriginalIntegrity -Fingerprint $Fingerprint
         gitMetadataIntegrity = New-TestGitIntegrity
         verification = [pscustomobject][ordered]@{
@@ -267,7 +267,7 @@ function New-TestPlayerResult {
 
     $sourceBacked = $Mode -ne 'PREBUILT_STANDALONE'
     $scenarioId = if ($Mode -eq 'SCENARIO_TEST_PLAYER') { 'colorgaterush-test-player-smoke' } else { 'colorgaterush-standalone-smoke' }
-    $scenarioBundleTreeSha256 = if ($Mode -eq 'SCENARIO_TEST_PLAYER') { '37da4ab5d69fc06b438ac98e52e886f9ac1a2e17c8896fd0f67e5ca81998a873' } else { '7835cf3fd6c3052c3300cc9128a031d208dc3c6f4e6841797572b6b8b2e4c087' }
+    $scenarioBundleTreeSha256 = if ($Mode -eq 'SCENARIO_TEST_PLAYER') { 'f13eda37bcd7898bd4bdd7c100930cd64f89e7f0db1a4e6bbc8b883d8fd8d1ad' } else { '9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498' }
     $input = if ($sourceBacked) {
         [pscustomobject][ordered]@{ kind = 'UNITY_PROJECT'; mode = $Mode; projectRoot = $ProjectRoot; buildRoot = ''; playerExecutable = ''; buildReceiptPath = ''; scriptingBackend = 'Mono' }
     } else {

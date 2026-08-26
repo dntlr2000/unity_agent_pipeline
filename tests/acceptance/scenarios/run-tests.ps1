@@ -124,7 +124,7 @@ function Assert-ScenarioSourceContract {
     $sourceFiles = @(Get-ChildItem -LiteralPath $BundlePath -Filter '*.cs' -File)
     Assert-True -Condition ($sourceFiles.Count -ge 1) -Message "$BundlePath contains scenario source"
     $source = [string]::Join("`n", [string[]]@($sourceFiles | ForEach-Object { Get-Content -LiteralPath $_.FullName -Raw }))
-    foreach ($token in @('GameManager.Instance', 'StartRun(', 'FindFirstObjectByType<LaneRunnerController>', 'Camera.main', $script:ExpectedScene, $script:ExpectedCapture) + $script:ExpectedAssertions) {
+    foreach ($token in @('GameManager.Instance', 'StartRun(', 'FindFirstObjectByType<LaneRunnerController>', 'FindFirstObjectByType<LevelGenerator>', 'LastReport.Seed', 'Camera.main', $script:ExpectedScene, $script:ExpectedCapture) + $script:ExpectedAssertions) {
         Assert-True -Condition $source.Contains($token) -Message "$BundlePath source contains reviewed token $token"
     }
     Assert-True -Condition ($source -notmatch 'System\.Reflection|BindingFlags|PlayerPrefs|SendKeys|user32|mouse_event|keybd_event|UnityEngine\.Input|Input\.') -Message "$BundlePath avoids reflection, private state, PlayerPrefs, OS input, and Unity input automation"
@@ -147,9 +147,9 @@ $p3Root = Join-Path $script:ScenarioRoot 'ColorGateRush\instrumented-standalone'
 $playManifest = Get-ValidatedScenarioManifest -BundlePath $playRoot -SchemaFileName 'unity-play-scenario-1.0.0.schema.json'
 $p2Manifest = Get-ValidatedScenarioManifest -BundlePath $p2Root -SchemaFileName 'player-scenario-bundle-1.0.0.schema.json'
 $p3Manifest = Get-ValidatedScenarioManifest -BundlePath $p3Root -SchemaFileName 'standalone-player-scenario-bundle-1.0.0.schema.json'
-Assert-Equal -Expected '5d9fc4cf9f1a324ad3a69a2fe4678d41eff2c5865145754382e99e6ed1d585c2' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $playRoot) -Message 'Editor Play bundle tree identity is pinned'
-Assert-Equal -Expected '37da4ab5d69fc06b438ac98e52e886f9ac1a2e17c8896fd0f67e5ca81998a873' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p2Root) -Message 'Scenario Test Player bundle tree identity is pinned'
-Assert-Equal -Expected '7835cf3fd6c3052c3300cc9128a031d208dc3c6f4e6841797572b6b8b2e4c087' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p3Root) -Message 'Instrumented Standalone bundle tree identity is pinned'
+Assert-Equal -Expected '2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $playRoot) -Message 'Editor Play bundle tree identity is pinned'
+Assert-Equal -Expected 'f13eda37bcd7898bd4bdd7c100930cd64f89e7f0db1a4e6bbc8b883d8fd8d1ad' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p2Root) -Message 'Scenario Test Player bundle tree identity is pinned'
+Assert-Equal -Expected '9ce78a68457f2fc7f467fc06636568aa913eb07fb769785c898750870a7b6498' -Actual (Get-ExternalScenarioBundleTreeSha256 -Root $p3Root) -Message 'Instrumented Standalone bundle tree identity is pinned'
 
 Assert-Equal -Expected 'colorgaterush-editor-play-smoke' -Actual $playManifest.scenarioId -Message 'Editor Play scenario ID is fixed'
 Assert-Equal -Expected 'colorgaterush-test-player-smoke' -Actual $p2Manifest.scenarioId -Message 'Scenario Test Player ID is fixed'
