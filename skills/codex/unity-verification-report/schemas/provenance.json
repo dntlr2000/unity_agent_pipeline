@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "schemas": [
+    {
+      "role": "editModeResult",
+      "fileName": "unity-editmode-verification-result-1.0.0.schema.json",
+      "sourceRepository": "dntlr2000/unity_agent_pipeline",
+      "sourceRevision": "v0.5.0",
+      "sourcePath": "schemas/unity-editmode-verification-result-1.0.0.schema.json",
+      "sha256": "56d84f52cc6314d72bc4c074bda5ca36c0fc0639f239dd34a5c6ee92b6ceaada"
+    },
+    {
+      "role": "playResult",
+      "fileName": "unity-play-verification-result-1.0.0.schema.json",
+      "sourceRepository": "dntlr2000/unity_play_verification_pipeline",
+      "sourceRevision": "v0.3.0",
+      "sourcePath": "schemas/unity-play-verification-result-1.0.0.schema.json",
+      "sha256": "92e5dc69d9aceeefc5724a91e44411a9c6423fa9294e342dbe365017efe63ac3"
+    },
+    {
+      "role": "playerResult",
+      "fileName": "unity-player-verification-result-1.0.0.schema.json",
+      "sourceRepository": "local/unity_player_verification_pipeline",
+      "sourceRevision": "v0.3.1@e28d0a4967a2714f27c3c38d9c1d22ee02165b41",
+      "sourcePath": "schemas/unity-player-verification-result-1.0.0.schema.json",
+      "sha256": "9e221d14e791997dae8d607043dcd25a1a21763dd495652dcff2263eafe3e404"
+    },
+    {
+      "role": "doctorResult",
+      "fileName": "unity-project-audit-1.1.0.schema.json",
+      "sourceRepository": "dntlr2000/unity_agent_pipeline",
+      "sourceRevision": "v0.2.1",
+      "sourcePath": "schemas/unity-project-audit-1.1.0.schema.json",
+      "sha256": "186e28f9f49d0f7eb5d92a65f173abf745ca9c83f45314d1bedc80362ba1e3b8"
+    },
+    {
+      "role": "doctorBaseSchema",
+      "fileName": "unity-project-audit.schema.json",
+      "sourceRepository": "dntlr2000/unity_agent_pipeline",
+      "sourceRevision": "v0.2.1",
+      "sourcePath": "schemas/unity-project-audit.schema.json",
+      "sha256": "81d77cb8dbc0300d2e4dd673bf59f6b594cf55e9c83906ef0a34a94ec6d37aee"
+    }
+  ]
+}

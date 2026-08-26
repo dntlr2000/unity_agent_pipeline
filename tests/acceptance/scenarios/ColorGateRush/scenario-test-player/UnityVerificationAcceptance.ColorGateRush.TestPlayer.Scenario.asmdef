@@ -1,0 +1,17 @@
+{
+  "name": "UnityVerificationAcceptance.ColorGateRush.TestPlayer.Scenario",
+  "rootNamespace": "UnityVerificationAcceptance.ColorGateRush",
+  "references": [
+    "UnityPlayerVerification.Harness",
+    "ColorGateRush.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

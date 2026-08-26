@@ -1,0 +1,20 @@
+{
+  "name": "UnityVerificationAcceptance.ColorGateRush.Play.Tests",
+  "rootNamespace": "UnityVerificationAcceptance.ColorGateRush",
+  "references": [
+    "UnityPlayVerification.Harness",
+    "ColorGateRush.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemas": [
+    {
+      "fileName": "unity-play-scenario-1.0.0.schema.json",
+      "sourceRepository": "dntlr2000/unity_play_verification_pipeline",
+      "sourceRevision": "v0.3.0@cde10c0dbf1c8042c2d872995bd176538f6a1bdf",
+      "sourcePath": "schemas/unity-play-scenario-1.0.0.schema.json",
+      "sha256": "dc97645c4a5fe029a19dd868b2b2fa2cc4657b14c50cd407d5bec2833bdba186"
+    },
+    {
+      "fileName": "player-scenario-bundle-1.0.0.schema.json",
+      "sourceRepository": "local/unity_player_verification_pipeline",
+      "sourceRevision": "v0.3.1@e28d0a4967a2714f27c3c38d9c1d22ee02165b41",
+      "sourcePath": "schemas/player-scenario-bundle-1.0.0.schema.json",
+      "sha256": "9b6e19a31768f260eb9dc4b635cbf91f9f68b38fe45ca301d97c171b0f3d0be4"
+    },
+    {
+      "fileName": "standalone-player-scenario-bundle-1.0.0.schema.json",
+      "sourceRepository": "local/unity_player_verification_pipeline",
+      "sourceRevision": "v0.3.1@e28d0a4967a2714f27c3c38d9c1d22ee02165b41",
+      "sourcePath": "schemas/standalone-player-scenario-bundle-1.0.0.schema.json",
+      "sha256": "9d2e8e032acd7d9b9306d8563a029509b4c9e0b69944e99e1f6fcc0c3166ba0e"
+    }
+  ]
+}

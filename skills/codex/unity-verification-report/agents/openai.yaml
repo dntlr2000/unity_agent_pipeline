@@ -1,0 +1,7 @@
+interface:
+  display_name: "Unity Verification Report"
+  short_description: "Bind a complete Unity verification chain"
+  default_prompt: "Use $unity-verification-report to bind existing EditMode, PlayMode, Player, and Prebuilt result JSON into one fail-closed report."
+
+policy:
+  allow_implicit_invocation: false

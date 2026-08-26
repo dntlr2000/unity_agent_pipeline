@@ -1,0 +1,55 @@
+name: Verification Report static tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate verification-chain scenario fixtures
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\acceptance\scenarios\run-tests.ps1
+
+      - name: Run Verification Report regressions
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\unity-verification-report\run-tests.ps1
+
+      - name: Parse every PowerShell script
+        shell: powershell
+        run: |
+          $failures = New-Object System.Collections.ArrayList
+          foreach ($file in Get-ChildItem -LiteralPath . -Filter '*.ps1' -File -Recurse) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors)
+            foreach ($error in @($errors)) {
+              [void]$failures.Add("$($file.FullName): $($error.Message)")
+            }
+          }
+          if ($failures.Count -ne 0) {
+            $failures | Write-Host
+            throw 'One or more PowerShell scripts failed to parse.'
+          }
+
+      - name: Verify checkout remained unchanged
+        shell: powershell
+        run: |
+          git diff --exit-code
+          $status = @(git status --short --untracked-files=all)
+          if ($status.Count -ne 0) {
+            $status | Write-Host
+            throw 'Verification Report tests changed the checkout.'
+          }

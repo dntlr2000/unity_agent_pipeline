@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "STANDALONE_SCENARIO_BUNDLE",
+  "scenarioId": "colorgaterush-standalone-smoke",
+  "displayName": "ColorGateRush instrumented Standalone smoke",
+  "timeoutSeconds": 180,
+  "buildScenes": [
+    "Assets/_Project/Scenes/Main.unity"
+  ],
+  "expectedScenes": [
+    "Assets/_Project/Scenes/Main.unity"
+  ],
+  "expectedAssertionIds": [
+    "manager-ready",
+    "runner-generated",
+    "seed-assigned",
+    "camera-present"
+  ],
+  "expectedCaptureIds": [
+    "stage-start"
+  ],
+  "graphicsRequired": true
+}
