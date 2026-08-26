@@ -361,7 +361,11 @@ function Get-UvrStageAssessment {
         $selection = Get-UvrProperty -Object $Result -Name 'selection'
         $scenarioId = [string](Get-UvrProperty -Object $scenario -Name 'scenarioId')
         $selectedScenarioId = [string](Get-UvrProperty -Object $selection -Name 'scenarioId')
-        $scenarioBundleTreeSha256 = [string](Get-UvrProperty -Object $scenario -Name 'bundleTreeSha256')
+        $scenarioBundleTreeSha256 = if ($Stage -eq 'playMode') {
+            [string](Get-UvrProperty -Object $scenario -Name 'treeSha256')
+        } else {
+            [string](Get-UvrProperty -Object $scenario -Name 'bundleTreeSha256')
+        }
         if ($scenarioId -cne [string]$contract.scenarioId -or $selectedScenarioId -cne [string]$contract.scenarioId) {
             [void]$violations.Add("Scenario and selection IDs must both be $($contract.scenarioId).")
         }

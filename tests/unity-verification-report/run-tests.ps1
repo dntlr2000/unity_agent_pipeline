@@ -230,7 +230,7 @@ function New-TestPlayResult {
         artifacts = [pscustomobject]@{}
         nunit = [pscustomobject]@{}
         editorLog = [pscustomobject]@{}
-        scenario = [pscustomobject][ordered]@{ requested = $true; receiptAccepted = $true; scenarioId = 'colorgaterush-editor-play-smoke'; bundleTreeSha256 = '2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5' }
+        scenario = [pscustomobject][ordered]@{ requested = $true; receiptAccepted = $true; scenarioId = 'colorgaterush-editor-play-smoke'; treeSha256 = '2358e2fa4979321304b59df661e59458de1ebdd4f2d2e6fdf8d0e0c10eb7fec5' }
         originalProjectIntegrity = New-TestOriginalIntegrity -Fingerprint $Fingerprint
         gitMetadataIntegrity = New-TestGitIntegrity
         verification = [pscustomobject][ordered]@{
@@ -557,6 +557,12 @@ try {
     $case.scenario.scenarioId = 'different-scenario'
     Write-TestJson -Path $script:ResultPaths.scenarioTestPlayer -Value $case
     Assert-Equal -Expected 'CHAIN_BLOCKED' -Actual (Invoke-TestReport -Name 'scenario-id-mismatch' -Paths $script:ResultPaths).parsed.finalStatus -Message 'Unexpected scenario identity blocks the chain'
+    Reset-TestResults
+
+    $case = Copy-TestObject -Value $script:BaseResults.playMode
+    $case.scenario.treeSha256 = ('6' * 64)
+    Write-TestJson -Path $script:ResultPaths.playMode -Value $case
+    Assert-Equal -Expected 'CHAIN_BLOCKED' -Actual (Invoke-TestReport -Name 'play-scenario-bundle-mismatch' -Paths $script:ResultPaths).parsed.finalStatus -Message 'Unexpected Play scenario bundle bytes block the chain'
     Reset-TestResults
 
     $case = Copy-TestObject -Value $script:BaseResults.instrumentedStandalone

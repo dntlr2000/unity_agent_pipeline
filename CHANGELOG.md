@@ -22,6 +22,7 @@
 ### Fixed
 
 - ColorGateRush 첫 실행 튜토리얼의 `Time.timeScale = 0` 상태가 Scenario Test Player의 검증 증거 생성 후 Unity Test Framework 1.6.0 PlayerConnection 결과 전송을 멈추던 문제를 격리 주입 fixture의 scaled-time 복원으로 해결했다. 외부 Player verifier와 원본 프로젝트는 변경하지 않았다.
+- Report가 실제 Play v0.3.0 결과의 `scenario.treeSha256` 대신 Player 결과의 `scenario.bundleTreeSha256` 위치만 읽어 정상 Play 증거를 차단하던 정규화 오류를 수정했다.
 
 ### Security
 
